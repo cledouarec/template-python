@@ -1,0 +1,11 @@
+{
+    "project_name": "My Project",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+    "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
+    "project_description": "A short description of the project.",
+    "author_name": "Christophe Le Douarec",
+    "author_email": "ledouarec@gmail.com",
+    "github_username": "cledouarec",
+    "python_version": "3.14",
+    "cli": ["no", "yes"]
+}
