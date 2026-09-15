@@ -1,0 +1,3 @@
+[tools]
+python = "{{ cookiecutter.python_version }}"
+uv = "latest"
