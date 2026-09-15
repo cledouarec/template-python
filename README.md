@@ -11,7 +11,7 @@ projects managed with [uv](https://docs.astral.sh/uv/).
 - pre-commit hooks: uv-lock, ruff, commitizen
 - Commitizen conventional commits with automated version bump and changelog
 - GitHub Actions: lint, unit tests (Linux/macOS/Windows), release, publish
-- mise to pin the Python and uv versions
+- mise to pin the Python version and install uv
 - Optional CLI entry point (`cli` variable)
 
 ## Usage
@@ -47,5 +47,5 @@ cruft update
 | `project_description` | One-line description |
 | `author_name` / `author_email` | Author metadata |
 | `github_username` | GitHub account for repository URLs |
-| `python_version` | Minimum Python version (default: latest stable) |
+| `python_version` | Minimum Python version (default: 3.14, the latest stable) |
 | `cli` | `yes` to generate a console entry point |

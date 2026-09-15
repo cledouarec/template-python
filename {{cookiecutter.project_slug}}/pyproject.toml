@@ -29,12 +29,15 @@ dev = [
     "pre-commit>=4.5",
     "pytest>=9.0",
     "pytest-cov>=7.0",
-    "ruff>=0.14",
+    "ruff>=0.16",
 ]
 
 [build-system]
 requires = ["uv_build>=0.11.0,<0.12.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "{{ cookiecutter.package_name }}"
 
 [tool.commitizen]
 name = "cz_conventional_commits"
