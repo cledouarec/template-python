@@ -25,10 +25,8 @@ Repository = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecut
 
 [dependency-groups]
 dev = [
-    "coverage>=7.6",
     "pre-commit>=4.5",
     "pytest>=9.0",
-    "pytest-cov>=7.0",
     "ruff>=0.16",
 ]
 

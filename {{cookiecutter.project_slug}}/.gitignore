@@ -10,11 +10,8 @@ build/
 dist/
 *.egg-info/
 
-# Test and coverage
+# Test
 .pytest_cache/
-.coverage
-coverage.xml
-htmlcov/
 
 # Tooling caches
 .ruff_cache/

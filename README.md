@@ -3,17 +3,6 @@
 Cookiecutter/[Cruft](https://cruft.github.io/cruft/) template for Python
 projects managed with [uv](https://docs.astral.sh/uv/).
 
-## Features
-
-- uv project management with the `uv_build` backend and a `src/` layout
-- Ruff lint (`select = ["ALL"]`) and format, line length 79, Google docstrings
-- pytest with coverage
-- pre-commit hooks: uv-lock, ruff, commitizen
-- Commitizen conventional commits with automated version bump and changelog
-- GitHub Actions: lint, unit tests (Linux/macOS/Windows), release, publish
-- mise to pin the Python version and install uv
-- Optional CLI entry point (`cli` variable)
-
 ## Usage
 
 Install [mise](https://mise.jdx.dev/), then:
