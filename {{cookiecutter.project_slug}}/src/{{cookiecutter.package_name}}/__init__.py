@@ -1,3 +1,4 @@
+# Copyright {% now 'utc', '%Y' %} {{ cookiecutter.author_name }}
 """{{ cookiecutter.project_name }}.
 
 {{ cookiecutter.project_description }}

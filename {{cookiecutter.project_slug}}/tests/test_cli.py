@@ -1,3 +1,4 @@
+# Copyright {% now 'utc', '%Y' %} {{ cookiecutter.author_name }}
 """Tests for the command line interface."""
 
 import pytest

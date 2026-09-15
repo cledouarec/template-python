@@ -1,3 +1,4 @@
+# Copyright {% now 'utc', '%Y' %} {{ cookiecutter.author_name }}
 """Entry point for ``python -m {{ cookiecutter.package_name }}``."""
 
 import sys

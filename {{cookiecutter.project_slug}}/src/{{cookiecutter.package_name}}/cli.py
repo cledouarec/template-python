@@ -1,3 +1,4 @@
+# Copyright {% now 'utc', '%Y' %} {{ cookiecutter.author_name }}
 """Command line interface for {{ cookiecutter.project_name }}."""
 
 import argparse
