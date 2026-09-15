@@ -19,12 +19,14 @@ resynchroniser avec le template quand celui-ci évolue (`cruft update`).
 ```
 template-python/
 ├── cookiecutter.json
+├── mise.toml                     # outillage du template : python, uv, cruft
 ├── README.md                     # doc d'utilisation du template
 ├── docs/superpowers/specs/       # ce document
 ├── hooks/
 │   └── post_gen_project.py      # nettoyage conditionnel post-génération
 └── {{cookiecutter.project_slug}}/
     ├── pyproject.toml
+    ├── mise.toml                 # python {{python_version}} + uv
     ├── .pre-commit-config.yaml
     ├── .gitignore
     ├── README.md
@@ -102,6 +104,18 @@ conditionnels sont gérés par Jinja dans `pyproject.toml`).
   la même variable dans leur matrice.
 - **Pylint : supprimé** (doublon avec Ruff, décision validée).
 - **Licence : Apache-2.0 fixe** avec classifier correspondant.
+
+## Gestion de l'outillage avec mise
+
+Deux fichiers `mise.toml`, un à chaque niveau :
+
+- **Racine du template** : installe ce qu'il faut pour utiliser le template —
+  `python` (latest), `uv` (latest) et `cruft` (via le backend pipx/uv de
+  mise). Fournit une tâche `mise run create` qui lance
+  `cruft create <repo-du-template>` pour générer un nouveau projet.
+- **Projet généré** (`{{project_slug}}/mise.toml`) : épingle
+  `python = "{{python_version}}"` et `uv = "latest"`, pour que tout clone du
+  projet obtienne la bonne version de Python avec un simple `mise install`.
 
 ## CI GitHub Actions (reprise de jira2confluence-gantt, adaptée uv)
 
