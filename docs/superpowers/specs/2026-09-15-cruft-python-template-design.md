@@ -83,10 +83,11 @@ conditionnels sont gérés par Jinja dans `pyproject.toml`).
 
 ## Outillage conservé des projets d'exemple
 
-- **Ruff** : lint `select = ["ALL"]` avec les ignores existants (`ANN`, `BLE`,
-  `FBT`, `CPY`, `PL`, `TRY`), `preview = true`, ligne 79, format avec
-  `docstring-code-format`, convention docstrings Google,
-  per-file-ignores `tests/*` (`INP001`, `S101`), `target-version` py311.
+- **Ruff** : lint `select = ["ALL"]` avec `ignore = []` (liste vide dans le
+  template ; chaque projet généré ajoute ses ignores selon ses besoins),
+  `preview = true`, ligne 79, format avec `docstring-code-format`,
+  convention docstrings Google, per-file-ignores `tests/*` (`INP001`, `S101`
+  — indispensables pour les `assert` de pytest), `target-version` py311.
 - **pytest** + `pytest-asyncio` + `pytest-cov` + `coverage`.
 - **Commitizen** : `cz_conventional_commits`, `version_files` pointant sur
   `src/{{package_name}}/__init__.py:__version__` et `pyproject.toml:^version`,
