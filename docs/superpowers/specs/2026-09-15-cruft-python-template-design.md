@@ -64,6 +64,7 @@ template-python/
 | `author_email` | `ledouarec@gmail.com` | Métadonnées pyproject |
 | `github_username` | `cledouarec` | URLs du dépôt (pyproject, README, CONTRIBUTING) |
 | `cli` | `no` (choix `no`/`yes`) | Génère `cli.py`, `__main__.py` et `[project.scripts]` |
+| `python_version` | `3.14` (latest stable) | `requires-python`, `target-version` Ruff, versions CI |
 
 Le hook `hooks/post_gen_project.py` supprime `cli.py`, `__main__.py` et
 `tests/test_cli.py` quand `cli == "no"` (les blocs `[project.scripts]`
@@ -87,13 +88,17 @@ conditionnels sont gérés par Jinja dans `pyproject.toml`).
   template ; chaque projet généré ajoute ses ignores selon ses besoins),
   `preview = true`, ligne 79, format avec `docstring-code-format`,
   convention docstrings Google, per-file-ignores `tests/*` (`INP001`, `S101`
-  — indispensables pour les `assert` de pytest), `target-version` py311.
+  — indispensables pour les `assert` de pytest), `target-version` dérivé de
+  `python_version` (py314 par défaut).
 - **pytest** + `pytest-asyncio` + `pytest-cov` + `coverage`.
 - **Commitizen** : `cz_conventional_commits`, `version_files` pointant sur
   `src/{{package_name}}/__init__.py:__version__` et `pyproject.toml:^version`,
   style de prompt repris tel quel.
 - **pre-commit** : `uv-lock` + `ruff` (lint `--fix` + format) + `commitizen`.
-- **Python** : `requires-python = ">=3.11"`.
+- **Python** : `requires-python = ">={{python_version}}"` — la dernière
+  version stable par défaut (3.14 aujourd'hui). Le défaut du template sera
+  mis à jour à chaque nouvelle version de Python ; les workflows CI utilisent
+  la même variable dans leur matrice.
 - **Pylint : supprimé** (doublon avec Ruff, décision validée).
 - **Licence : Apache-2.0 fixe** avec classifier correspondant.
 
