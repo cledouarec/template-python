@@ -90,7 +90,8 @@ conditionnels sont gérés par Jinja dans `pyproject.toml`).
   convention docstrings Google, per-file-ignores `tests/*` (`INP001`, `S101`
   — indispensables pour les `assert` de pytest), `target-version` dérivé de
   `python_version` (py314 par défaut).
-- **pytest** + `pytest-asyncio` + `pytest-cov` + `coverage`.
+- **pytest** + `pytest-cov` + `coverage` (pas de `pytest-asyncio` par
+  défaut : seuls les projets asynchrones l'ajouteront eux-mêmes).
 - **Commitizen** : `cz_conventional_commits`, `version_files` pointant sur
   `src/{{package_name}}/__init__.py:__version__` et `pyproject.toml:^version`,
   style de prompt repris tel quel.
