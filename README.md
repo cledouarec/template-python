@@ -36,5 +36,6 @@ cruft update
 | `project_description` | One-line description |
 | `author_name` / `author_email` | Author metadata |
 | `github_username` | GitHub account for repository URLs |
-| `python_version` | Minimum Python version (default: 3.14, the latest stable) |
+| `python_version` | Minimum supported Python version (default: 3.11, the oldest one not end-of-life) |
+| `python_latest_version` | Python version used for development and CI, tested along with every version since `python_version` (default: 3.15, the latest stable) |
 | `cli` | `yes` to generate a console entry point |

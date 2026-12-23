@@ -11,6 +11,11 @@ license-files = ["LICENSE"]
 requires-python = ">={{ cookiecutter.python_version }}"
 classifiers = [
     "Programming Language :: Python :: 3 :: Only",
+{%- set major, minimum = cookiecutter.python_version.split('.') | map('int') %}
+{%- set latest = cookiecutter.python_latest_version.split('.')[1] | int %}
+{%- for minor in range(minimum, latest + 1) %}
+    "Programming Language :: Python :: {{ major }}.{{ minor }}",
+{%- endfor %}
     "Operating System :: OS Independent",
 ]
 dependencies = []
